@@ -50,31 +50,48 @@ public class LionClassTest {
 
     @Test
     public void getKittensTest() throws Exception {
-
-        int expectedKittens = 3;
+        int expectedKittens = 1;
         when(felineMock.getKittens()).thenReturn(expectedKittens);
         when(felineMock.eatMeat()).thenReturn(List.of("Животные", "Птицы", "Рыба"));
 
         Lion lion = new Lion(sex, felineMock);
-
         int actualKittens = lion.getKittens();
 
-        assertEquals(expectedKittens, actualKittens);
-        verify(felineMock, times(1)).getKittens();
+        assertEquals(expectedKittens, actualKittens);  // Только проверка результата
     }
 
     @Test
-    public void testGetFood() throws Exception {
-        // Arrange
+    public void getKittensCallsGetKittensMethod() throws Exception {
+        when(felineMock.getKittens()).thenReturn(1);
+        when(felineMock.eatMeat()).thenReturn(List.of("Животные", "Птицы", "Рыба"));
+
+        Lion lion = new Lion(sex, felineMock);
+        lion.getKittens();
+
+        verify(felineMock, times(1)).getKittens();  // Только проверка взаимодействия
+    }
+
+    @Test
+    public void testGetFoodReturnsCorrectFood() throws Exception {
         List<String> expectedFood = List.of("Животные", "Птицы", "Рыба");
         when(felineMock.eatMeat()).thenReturn(expectedFood);
         when(felineMock.getKittens()).thenReturn(1);
 
         Lion lion = new Lion(sex, felineMock);
-
         List<String> actualFood = lion.getFood();
 
         assertEquals(expectedFood, actualFood);
+    }
+
+    @Test
+    public void testGetFoodCallsEatMeatMethod() throws Exception {
+        List<String> expectedFood = List.of("Животные", "Птицы", "Рыба");
+        when(felineMock.eatMeat()).thenReturn(expectedFood);
+        when(felineMock.getKittens()).thenReturn(1);
+
+        Lion lion = new Lion(sex, felineMock);
+        lion.getFood();
+
         verify(felineMock, times(1)).eatMeat();
     }
 

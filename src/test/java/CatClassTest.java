@@ -22,11 +22,11 @@ public class CatClassTest {
     @Test
     public void getSoundReturnsMeow() {
         cat = new Cat(felineMock);
-        assertEquals("Мяу", cat.getSound());
+        assertEquals("Кошка должна говорить - Мяу", cat.getSound());
     }
 
     @Test
-    public void getFoodReturnEatMeatOnPredator() throws Exception {
+    public void getFoodReturnCorrectFood() throws Exception {
         List<String> expectedFood = Arrays.asList("Животные", "Птицы", "Рыба");
         when(felineMock.eatMeat()).thenReturn(expectedFood);
 
@@ -34,6 +34,16 @@ public class CatClassTest {
         List<String> actualFood = cat.getFood();
 
         assertEquals(expectedFood, actualFood);
+    }
+
+    @Test
+    public void getFoodCallsEatMeatMethod() throws Exception {
+        List<String> expectedFood = Arrays.asList("Животные", "Птицы", "Рыба");
+        when(felineMock.eatMeat()).thenReturn(expectedFood);
+
+        cat = new Cat(felineMock);
+        cat.getFood();
+
         verify(felineMock).eatMeat();
     }
 }

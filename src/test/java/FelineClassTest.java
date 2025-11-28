@@ -1,3 +1,4 @@
+import com.example.Animal;
 import com.example.Feline;
 import org.junit.Test;
 import org.junit.experimental.runners.Enclosed;
@@ -9,35 +10,66 @@ import java.util.Collection;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 
 @RunWith(Enclosed.class)
 public class FelineClassTest {
 
-    @Test
-    public void testEatMeat() throws Exception {
+    public static class FelineBaseTest {
 
-        Feline feline = new Feline();
-        List<String> expectedFood = List.of("Животные", "Птицы", "Рыба");
+        @Test
+        public void testEatMeat() throws Exception {
+            Feline feline = new Feline();
+            List<String> expectedFood = List.of("Животные", "Птицы", "Рыба");
 
-        List<String> actualFood = feline.eatMeat();
+            List<String> actualFood = feline.eatMeat();
 
-        assertEquals(expectedFood, actualFood);
-    }
+            assertEquals(expectedFood, actualFood);
+        }
 
-    @Test
-    public void testGetFamily() {
+        @Test
+        public void testGetFamily() {
+            Feline feline = new Feline();
+            assertEquals("Кошачьи", feline.getFamily());
+        }
 
-        Feline feline = new Feline();
+        @Test
+        public void testGetKittensWithoutParameters() {
+            Feline feline = new Feline();
+            assertEquals(1, feline.getKittens());
+        }
 
-        assertEquals("Кошачьи", feline.getFamily());
-    }
+        @Test
+        public void testGetFoodForHerbivore() throws Exception {
+            Feline feline = new Feline();  // Тестируем через Feline, а не Animal
+            List<String> expectedFood = List.of("Трава", "Различные растения");
 
-    @Test
-    public void testGetKittensWithoutParameters() {
+            List<String> actualFood = feline.getFood("Травоядное");
 
-        Feline feline = new Feline();
+            assertEquals(expectedFood, actualFood);
+        }
 
-        assertEquals(1, feline.getKittens());
+        @Test
+        public void testGetFoodForPredator() throws Exception {
+            Feline feline = new Feline();  // Тестируем через Feline, а не Animal
+            List<String> expectedFood = List.of("Животные", "Птицы", "Рыба");
+
+            List<String> actualFood = feline.getFood("Хищник");
+
+            assertEquals(expectedFood, actualFood);
+        }
+
+        @Test
+        public void testGetFoodThrowsExceptionForUnknownAnimalKind() {
+            Feline feline = new Feline();  // Тестируем через Feline, а не Animal
+
+            Exception exception = assertThrows(Exception.class, () -> {
+                feline.getFood("Неизвестный");
+            });
+
+            assertEquals("Неизвестный вид животного, используйте значение Травоядное или Хищник",
+                    exception.getMessage());
+        }
     }
 
     @RunWith(Parameterized.class)
@@ -51,7 +83,7 @@ public class FelineClassTest {
             this.expectedResult = expectedResult;
         }
 
-        @Parameterized.Parameters
+        @Parameterized.Parameters(name = "Тестовые данные: {0} {1} {5} {10}")
         public static Collection<Object[]> testData() {
             return Arrays.asList(new Object[][] {
                     {0, 0},
@@ -63,11 +95,8 @@ public class FelineClassTest {
 
         @Test
         public void testGetKittensWithParameter() {
-
             Feline feline = new Feline();
-
             int result = feline.getKittens(kittensCount);
-
             assertEquals(expectedResult, result);
         }
     }

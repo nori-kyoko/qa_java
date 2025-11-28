@@ -25,13 +25,34 @@ public class LionAlexClassTest {
     }
 
     @Test
-    public void testGetFriends() throws Exception {
+    public void testGetFriendsReturnsThreeFriends() throws Exception {
         LionAlex alex = new LionAlex(felineMock);
         List<String> friends = alex.getFriends();
 
         assertEquals("У Алекса должно быть 3 друга", 3, friends.size());
+    }
+
+    @Test
+    public void testGetFriendsIncludesMarty() throws Exception {
+        LionAlex alex = new LionAlex(felineMock);
+        List<String> friends = alex.getFriends();
+
         assertTrue("Друзья должны включать зебру Марти", friends.contains("Марти"));
+    }
+
+    @Test
+    public void testGetFriendsIncludesGloria() throws Exception {
+        LionAlex alex = new LionAlex(felineMock);
+        List<String> friends = alex.getFriends();
+
         assertTrue("Друзья должны включать бегемотиху Глорию", friends.contains("Глория"));
+    }
+
+    @Test
+    public void testGetFriendsIncludesMelman() throws Exception {
+        LionAlex alex = new LionAlex(felineMock);
+        List<String> friends = alex.getFriends();
+
         assertTrue("Друзья должны включать жирафа Мелмана", friends.contains("Мелман"));
     }
 
