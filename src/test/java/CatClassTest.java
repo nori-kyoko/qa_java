@@ -22,7 +22,7 @@ public class CatClassTest {
     @Test
     public void getSoundReturnsMeow() {
         cat = new Cat(felineMock);
-        assertEquals("Кошка должна говорить - Мяу", cat.getSound());
+        assertEquals("Мяу", cat.getSound());
     }
 
     @Test
